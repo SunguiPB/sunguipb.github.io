@@ -7,7 +7,21 @@
 
   var PREVIEW_KEY = 'sunge_preview_draft';
   var params = new URLSearchParams(window.location.search);
-  var isPreview = params.get('preview') === '1';
+  var isPreview = params.get('preview') === '1' || /(^|#)preview/.test(window.location.hash);
+
+  /* ---------- GA4 맞춤 이벤트 ----------
+     gtag가 없는 환경(미리보기·광고 차단 등)에서도 화면은 그대로 동작합니다. */
+  function track(name, params) {
+    if (isPreview) return;
+    if (typeof window.gtag !== 'function') return;
+    try {
+      window.gtag('event', name, params || {});
+    } catch (e) { /* 측정 실패가 화면 동작을 막지 않도록 무시 */ }
+  }
+
+  function posterLabel(item, index) {
+    return (item && item.title) || ('홍보 포스터 ' + (index + 1));
+  }
 
   /* ---------- 작은 도우미 ---------- */
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -169,8 +183,8 @@
       next.hidden = true;
     }
 
-    prev.addEventListener('click', function (e) { e.stopPropagation(); self.go(-1); });
-    next.addEventListener('click', function (e) { e.stopPropagation(); self.go(1); });
+    prev.addEventListener('click', function (e) { e.stopPropagation(); self.go(-1); self.trackSlide('prev'); });
+    next.addEventListener('click', function (e) { e.stopPropagation(); self.go(1); self.trackSlide('next'); });
 
     stage.appendChild(frame);
     stage.appendChild(prev);
@@ -216,7 +230,7 @@
         var b = document.createElement('button');
         b.type = 'button';
         b.setAttribute('aria-label', (i + 1) + '번째 포스터 보기');
-        b.addEventListener('click', function () { self.set(i); });
+        b.addEventListener('click', function () { self.set(i); self.trackSlide('dot'); });
         dots.appendChild(b);
       });
     } else if (dots) {
@@ -246,6 +260,17 @@
   };
 
   PosterGallery.prototype.go = function (dir) { this.set(this.index + dir); };
+
+  /* 화면에 새로 보이게 된 포스터를 기준으로 기록합니다. */
+  PosterGallery.prototype.trackSlide = function (actionType) {
+    var item = this.items[this.index];
+    if (!item) return;
+    track('poster_slide', {
+      item_name: posterLabel(item, this.index),
+      poster_index: this.index + 1,
+      action_type: actionType
+    });
+  };
 
   PosterGallery.prototype.update = function () {
     var n = this.items.length;
@@ -282,6 +307,13 @@
 
   PosterGallery.prototype.openLightbox = function () {
     var self = this;
+    var opened = this.items[this.index];
+    if (opened) {
+      track('poster_zoom', {
+        item_name: posterLabel(opened, this.index),
+        poster_index: this.index + 1
+      });
+    }
     var box = ensureLightbox();
     var img = $('img', box);
     var count = $('.lb-count', box);
@@ -309,6 +341,7 @@
     function step(dir) {
       self.index = ((self.index + dir) % n + n) % n;
       paint();
+      self.trackSlide(dir < 0 ? 'prev' : 'next');
       var dots = $$('.poster-dots button', self.root);
       dots.forEach(function (b, i) { b.classList.toggle('on', i === self.index); });
       if (self.captionEl) self.captionEl.textContent = self.items[self.index].title || '';
@@ -373,6 +406,9 @@
         '<span class="play" aria-hidden="true"><span>' + SVG.play + '</span></span>';
       var img = $('img', a);
       markThumb(img, v);
+      a.addEventListener('click', function () {
+        track('video_click', { item_name: v.title || '영상', page_location_type: 'main' });
+      });
       frag.appendChild(a);
     });
     return frag;
@@ -407,6 +443,9 @@
         '<span class="open">유튜브에서 보기 ' + SVG.external + '</span></div>';
       var img = $('img', row);
       markThumb(img, v);
+      row.addEventListener('click', function () {
+        track('video_click', { item_name: v.title || '영상', page_location_type: 'videos' });
+      });
       target.appendChild(row);
     });
   }
@@ -428,6 +467,9 @@
         '<span class="txt"><span class="t">' + esc(s.title || '지원 제도') + '</span>' +
         (s.description ? '<span class="d">' + esc(s.description) + '</span>' : '') + '</span>' +
         '<span class="chev" aria-hidden="true">' + SVG.chev + '</span>';
+      a.addEventListener('click', function () {
+        track('support_click', { item_name: s.title || '지원 제도', page_location_type: 'main' });
+      });
       target.appendChild(a);
     });
   }
@@ -448,6 +490,12 @@
         (s.description ? '<p class="d">' + esc(s.description) + '</p>' : '') +
         '<p class="url">' + esc(url.replace(/^https?:\/\//, '')) + '</p>' +
         '<a class="go" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">자세히 보기 ' + SVG.external + '</a>';
+      var go = $('.go', card);
+      if (go) {
+        go.addEventListener('click', function () {
+          track('support_click', { item_name: s.title || '지원 제도', page_location_type: 'support' });
+        });
+      }
       target.appendChild(card);
     });
   }
@@ -468,6 +516,9 @@
       btn.href = url;
       btn.innerHTML = '<span>' + esc(s.buttonLabel || '치안만족도 투표하기') + '</span>' +
         '<span class="arrow" aria-hidden="true">' + SVG.right + '</span>';
+      btn.addEventListener('click', function () {
+        track('survey_click', { item_name: s.title || s.buttonLabel || '치안만족도 조사' });
+      });
     }
   }
 
@@ -478,9 +529,22 @@
     $$('[data-site-footer]').forEach(function (el) { el.textContent = site.footerNote || ''; });
   }
 
+  /* ---------- 공통 버튼 측정 (더보기 · 긴급 신고 112) ---------- */
+  function bindStaticEvents() {
+    $$('[data-more]').forEach(function (el) {
+      el.addEventListener('click', function () {
+        track('more_click', { section: el.getAttribute('data-more') });
+      });
+    });
+    $$('[data-emergency-112]').forEach(function (el) {
+      el.addEventListener('click', function () { track('emergency_112_click', {}); });
+    });
+  }
+
   /* ---------- 페이지 부트스트랩 ---------- */
   function boot() {
     var page = document.body.getAttribute('data-page');
+    bindStaticEvents();
     loadData().then(function (data) {
       applySiteText(data);
 
@@ -524,5 +588,5 @@
     boot();
   }
 
-  window.SungeApp = { esc: esc, safeUrl: safeUrl, SVG: SVG };
+  window.SungeApp = { esc: esc, safeUrl: safeUrl, SVG: SVG, track: track };
 })();
