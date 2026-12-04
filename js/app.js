@@ -402,7 +402,6 @@
         '<div class="thumb"><img src="' + esc(youtubeThumb(v)) + '" alt="' + esc((v.title || '영상') + ' 썸네일') + '" loading="lazy">' +
         '<span class="play" aria-hidden="true"><span>' + SVG.play + '</span></span></div>' +
         '<div class="body"><div class="meta">' +
-        (v.showOnMain ? '<span class="chip">메인 화면 노출</span>' : '') +
         '<span>' + esc(v.channel || 'YouTube') + '</span></div>' +
         '<div class="t">' + esc(v.title || '영상') + '</div>' +
         '<span class="open">유튜브에서 보기 ' + SVG.external + '</span></div>';

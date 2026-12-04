@@ -849,6 +849,105 @@
       });
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
-  else boot();
+  /* ---------- 로그인 ---------- */
+  var AUTH_KEY = 'sunge_admin_auth';
+  var ID_HASH = '621c4428db61c11e0088df937cf57441b27d84a693b2fec62f32ed1b15ec7975';
+  var PW_HASH = '259e428e31d48216a5002f6f2d73cf709c088e1cadc347c0227d1cef288c6c03';
+
+  function sha256Hex(text) {
+    if (!(window.crypto && window.crypto.subtle && window.crypto.subtle.digest)) {
+      return Promise.reject(new Error('이 브라우저에서는 로그인을 지원하지 않습니다. 최신 브라우저로 열어 주세요.'));
+    }
+    var data = new TextEncoder().encode(String(text));
+    return window.crypto.subtle.digest('SHA-256', data).then(function (buf) {
+      var bytes = new Uint8Array(buf);
+      var hex = '';
+      for (var i = 0; i < bytes.length; i++) hex += ('0' + bytes[i].toString(16)).slice(-2);
+      return hex;
+    });
+  }
+
+  function isAuthed() {
+    try { return sessionStorage.getItem(AUTH_KEY) === 'ok'; } catch (e) { return false; }
+  }
+
+  function setAuthed(on) {
+    try {
+      if (on) sessionStorage.setItem(AUTH_KEY, 'ok');
+      else sessionStorage.removeItem(AUTH_KEY);
+    } catch (e) { /* 저장이 막힌 브라우저는 이번 방문 동안만 유지 */ }
+  }
+
+  function showLogin() {
+    $('#loginView').hidden = false;
+    $('#adminView').hidden = true;
+    $('#actionBar').hidden = true;
+    $('#logoutBtn').hidden = true;
+  }
+
+  function showAdmin() {
+    $('#loginView').hidden = true;
+    $('#adminView').hidden = false;
+    $('#actionBar').hidden = false;
+    $('#logoutBtn').hidden = false;
+  }
+
+  function loginError(msg) {
+    var el = $('#loginErr');
+    el.textContent = msg;
+    el.hidden = !msg;
+  }
+
+  function initLogin() {
+    var form = $('#loginForm');
+    var btn = $('#loginBtn');
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (btn.disabled) return;
+
+      var id = $('#loginId').value.trim();
+      var pw = $('#loginPw').value;
+      if (!id || !pw) { loginError('아이디와 비밀번호를 모두 입력해 주세요.'); return; }
+
+      loginError('');
+      btn.disabled = true;
+      btn.textContent = '확인 중…';
+
+      Promise.all([sha256Hex(id), sha256Hex(pw)]).then(function (h) {
+        if (h[0] === ID_HASH && h[1] === PW_HASH) {
+          setAuthed(true);
+          $('#loginPw').value = '';
+          showAdmin();
+          boot();
+        } else {
+          loginError('아이디 또는 비밀번호가 맞지 않습니다.');
+          $('#loginPw').value = '';
+          $('#loginPw').focus();
+        }
+      }).catch(function (err) {
+        loginError(err.message || '로그인 확인 중 문제가 생겼습니다.');
+      }).then(function () {
+        btn.disabled = false;
+        btn.textContent = '로그인';
+      });
+    });
+
+    $('#logoutBtn').addEventListener('click', function () {
+      if (!confirm('로그아웃할까요?\n\n저장하지 않은 수정 내용이 있으면 사라집니다.')) return;
+      setAuthed(false);
+      location.reload();
+    });
+
+    if (isAuthed()) {
+      showAdmin();
+      boot();
+    } else {
+      showLogin();
+      $('#loginId').focus();
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initLogin);
+  else initLogin();
 })();
