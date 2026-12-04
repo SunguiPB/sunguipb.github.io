@@ -87,36 +87,47 @@
 
   function putFile(path, contentBase64, message) {
     var url = apiUrl('contents/' + path.split('/').map(encodeURIComponent).join('/'));
+
+    // 캐시된 응답 때문에 이전 sha 를 받는 경우가 있어 매번 새로 확인한다.
     function readSha() {
-      return fetch(url + '?ref=' + encodeURIComponent(branch), { headers: authHeaders() })
+      var bust = '?ref=' + encodeURIComponent(branch) + '&t=' + Date.now();
+      return fetch(url + bust, { cache: 'no-store', headers: authHeaders({ 'Cache-Control': 'no-cache', 'If-None-Match': '' }) })
         .then(function (r) {
           if (r.status === 404) return null;
           if (!r.ok) return r.text().then(function (t) { throw new Error('파일 확인 실패 (' + r.status + ') ' + t.slice(0, 120)); });
           return r.json().then(function (j) { return j.sha; });
         });
     }
-    function attempt(retry) {
+
+    function attempt(triesLeft, hintSha) {
       return readSha().then(function (sha) {
         var body = { message: message, content: contentBase64, branch: branch };
-        if (sha) body.sha = sha;
+        var useSha = sha || hintSha;
+        if (useSha) body.sha = useSha;
         return fetch(url, {
           method: 'PUT',
           headers: authHeaders({ 'Content-Type': 'application/json' }),
           body: JSON.stringify(body)
         }).then(function (r) {
-          if (r.status === 409 && !retry) return attempt(true);
-          if (!r.ok) {
-            return r.text().then(function (t) {
-              var msg = t;
-              try { msg = JSON.parse(t).message || t; } catch (e) { /* 그대로 */ }
-              throw new Error('저장 실패 (' + r.status + ') ' + msg);
-            });
-          }
-          return r.json();
+          if (r.ok) return r.json();
+          return r.text().then(function (t) {
+            var parsed = null;
+            try { parsed = JSON.parse(t); } catch (e) { /* 그대로 */ }
+            var text = (parsed && parsed.message) || t;
+            if (r.status === 409 || r.status === 422) {
+              // GitHub 이 알려 준 현재 파일 번호로 한 번 더 시도한다.
+              var m = /does not match ([0-9a-f]{40})/i.exec(text);
+              if (triesLeft > 0) {
+                return new Promise(function (resolve) { setTimeout(resolve, 400); })
+                  .then(function () { return attempt(triesLeft - 1, m ? m[1] : (parsed && parsed.sha)); });
+              }
+            }
+            throw new Error('저장 실패 (' + r.status + ') ' + text);
+          });
         });
       });
     }
-    return attempt(false);
+    return attempt(3);
   }
 
   /* ---------- 초기 데이터 ---------- */
