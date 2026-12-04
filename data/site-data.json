@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "updatedAt": "2026-12-04T21:50:00+09:00",
+  "version": 3,
+  "updatedAt": "2026-12-04T13:04:48.129Z",
   "site": {
     "title": "숭e",
     "subtitle": "우리 동네 치안 소식지",
@@ -37,6 +37,12 @@
       "src": "images/posters/poster-05.jpg",
       "title": "보이스피싱 피해예방 10계명",
       "alt": "보이스피싱 피해예방 10계명 포스터. 정부기관·자금제도를 요구하는 전화는 보이스피싱을 의심하고, 권유받은 대출은 무대응 또는 금융회사 여부를 확인하세요. 보이스피싱 신고·전담 112·1332, 농협고객 1661-2100."
+    },
+    {
+      "id": "p-mx8zuy565ukm",
+      "src": "images/posters/poster-20261204-220307-1.jpg",
+      "title": "14928 bbfbc5adeadb4f4293794ea443ec8196",
+      "alt": ""
     }
   ],
   "videos": [
@@ -71,7 +77,7 @@
       "id": "v-04",
       "youtubeId": "JZBIan_nayU",
       "url": "https://youtu.be/JZBIan_nayU",
-      "title": "미추홀경찰서 숭의지구대, 용현동으로 신축 이전",
+      "title": "[NIB뉴스] 미추홀경찰서 숭의지구대, 용현동으로 신축 이전",
       "channel": "NIB 남인천방송",
       "thumb": "images/videos/JZBIan_nayU.jpg",
       "showOnMain": false
