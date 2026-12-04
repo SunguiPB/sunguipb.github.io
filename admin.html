@@ -19,10 +19,37 @@
       <p>사진과 링크를 바꾸고 사이트에 바로 반영합니다</p>
     </div>
     <a class="site-link" href="index.html" target="_blank" rel="noopener">사이트 보기 ↗</a>
+    <button type="button" class="logout-btn" id="logoutBtn" hidden>로그아웃</button>
   </div>
 </header>
 
-<main class="shell">
+<!-- ============ 로그인 ============ -->
+<div class="shell" id="loginView">
+  <section class="login-card" aria-labelledby="loginTitle">
+    <div class="lock" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+    </div>
+    <h2 id="loginTitle">관리자 로그인</h2>
+    <p class="login-desc">「숭e」 관리 페이지는 담당자만 이용할 수 있습니다.<br>아이디와 비밀번호를 입력해 주세요.</p>
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="loginId">아이디</label>
+        <input type="text" id="loginId" name="username" autocomplete="username" spellcheck="false" autocapitalize="off" required>
+      </div>
+      <div class="field">
+        <label for="loginPw">비밀번호</label>
+        <input type="password" id="loginPw" name="password" autocomplete="current-password" required>
+      </div>
+      <p class="login-err" id="loginErr" role="alert" hidden></p>
+      <div class="btn-row">
+        <button type="submit" class="btn block" id="loginBtn">로그인</button>
+      </div>
+    </form>
+    <p class="login-note">비밀번호를 잊으셨다면 지구대 관리 담당자에게 문의해 주세요.</p>
+  </section>
+</div>
+
+<main class="shell" id="adminView" hidden>
 
   <div id="bootMsg" class="empty" style="margin-top:14px">소식지 내용을 불러오는 중입니다…</div>
 
@@ -186,7 +213,7 @@
   </div>
 </main>
 
-<div class="actionbar">
+<div class="actionbar" id="actionBar" hidden>
   <div class="inner">
     <div class="state" id="actionState">불러오는 중…</div>
     <button type="button" class="btn line sm" id="previewBtn">미리보기</button>
