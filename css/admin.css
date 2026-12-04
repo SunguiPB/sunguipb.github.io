@@ -405,6 +405,63 @@ details.help code {
   overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }
 
+/* ---------- 로그인 ---------- */
+.logout-btn {
+  flex: none;
+  font-size: 11.5px; font-weight: 700; color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  border-radius: 999px; padding: 7px 12px;
+  cursor: pointer;
+}
+.logout-btn:active { opacity: .8; }
+
+.login-card {
+  max-width: 380px;
+  margin: 34px auto 0;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(19, 56, 105, 0.10);
+  padding: 26px 20px 22px;
+  text-align: center;
+}
+.login-card .lock {
+  width: 46px; height: 46px; margin: 0 auto;
+  border-radius: 14px;
+  background: var(--sky); color: var(--blue);
+  display: flex; align-items: center; justify-content: center;
+}
+.login-card h2 { margin-top: 12px; font-size: 18px; font-weight: 800; letter-spacing: -0.03em; }
+.login-card .login-desc {
+  margin-top: 6px; font-size: 12.5px; color: var(--muted); line-height: 1.6;
+}
+.login-card form { margin-top: 4px; text-align: left; }
+.login-card .field > label { font-size: 12px; }
+.login-card input {
+  width: 100%; min-height: 44px;
+  border: 1px solid #D7E0EC; border-radius: 11px;
+  background: #fff; color: var(--ink);
+  font: inherit; font-size: 15px; padding: 0 12px;
+}
+.login-card input:focus {
+  outline: none; border-color: var(--blue-700);
+  box-shadow: 0 0 0 3px rgba(29, 93, 176, 0.14);
+}
+.login-card .login-err {
+  margin-top: 10px; font-size: 12px; font-weight: 700; color: var(--danger);
+  background: #FDF1EF; border: 1px solid #F2D2CD; border-radius: 9px;
+  padding: 8px 10px; text-align: left;
+}
+.login-card .btn-row { margin-top: 16px; }
+.login-card .btn { min-height: 46px; font-size: 14px; }
+.login-note { margin-top: 14px; font-size: 11px; color: var(--muted); }
+
+@media (max-width: 420px) {
+  .login-card { margin-top: 22px; padding: 22px 16px 18px; }
+}
+
+
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
