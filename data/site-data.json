@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "updatedAt": "2026-12-04T21:50:00+09:00",
+  "version": 2,
+  "updatedAt": "2026-12-04T13:02:27.973Z",
   "site": {
     "title": "숭e",
     "subtitle": "우리 동네 치안 소식지",
@@ -71,7 +71,7 @@
       "id": "v-04",
       "youtubeId": "JZBIan_nayU",
       "url": "https://youtu.be/JZBIan_nayU",
-      "title": "미추홀경찰서 숭의지구대, 용현동으로 신축 이전",
+      "title": "[NIB뉴스] 미추홀경찰서 숭의지구대, 용현동으로 신축 이전",
       "channel": "NIB 남인천방송",
       "thumb": "images/videos/JZBIan_nayU.jpg",
       "showOnMain": false
