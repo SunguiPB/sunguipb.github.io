@@ -1,0 +1,109 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-04T21:50:00+09:00",
+  "site": {
+    "title": "숭e",
+    "subtitle": "우리 동네 치안 소식지",
+    "agency": "인천미추홀경찰서 숭의지구대",
+    "footerNote": "인천미추홀경찰서 숭의지구대가 직접 운영하는 디지털 소식지입니다."
+  },
+  "posters": [
+    {
+      "id": "poster-01",
+      "src": "images/posters/poster-01.jpg",
+      "title": "반드시 처벌되는 범죄행위 — 절도",
+      "alt": "반드시 처벌되는 범죄행위 안내 포스터. 계산하지 않고 물건을 가져가는 행위, 정보가 저렴한 가격으로 바꿔 쳐 놓는 행위, 구매품의 일부만 계산하는 행위 모두 절도이며 1,000원 미만 소액절도도 처벌됩니다. 인천미추홀경찰서."
+    },
+    {
+      "id": "poster-02",
+      "src": "images/posters/poster-02.jpg",
+      "title": "주요 피싱범죄 유형 및 예방법 안내",
+      "alt": "주요 피싱범죄 유형 및 예방법 안내 포스터. 검무·대출·자녀납치·폰사기·악성앱·고객센터 사칭·대포폰·대포통장·신분증·상품권·백신접종 등 10가지 피싱 유형과 예방법을 정리했습니다. 인천경찰청."
+    },
+    {
+      "id": "poster-03",
+      "src": "images/posters/poster-03.jpg",
+      "title": "마약중독, 치료 가능한 병입니다",
+      "alt": "마약중독은 치료 가능한 병입니다. 다시 당신의 자리로 돌아갈 수 있습니다. 마약신고 112, 상담·치료 1899-0893. 인천미추홀경찰서."
+    },
+    {
+      "id": "poster-04",
+      "src": "images/posters/poster-04.jpg",
+      "title": "공공기관 대리구매 요청? 100% 사기입니다",
+      "alt": "공공기관 대리구매 요청은 100% 사기입니다. 관공서 예약은 대표번호로 직접 확인하고, 예산 부족을 이유로 한 대리구매 요청은 즉시 112에 신고하세요. 공무원 명함·전자세금계산서 모두 위조된 문서입니다. 인천경찰청."
+    },
+    {
+      "id": "poster-05",
+      "src": "images/posters/poster-05.jpg",
+      "title": "보이스피싱 피해예방 10계명",
+      "alt": "보이스피싱 피해예방 10계명 포스터. 정부기관·자금제도를 요구하는 전화는 보이스피싱을 의심하고, 권유받은 대출은 무대응 또는 금융회사 여부를 확인하세요. 보이스피싱 신고·전담 112·1332, 농협고객 1661-2100."
+    }
+  ],
+  "videos": [
+    {
+      "id": "v-01",
+      "youtubeId": "hBjFHVZLV24",
+      "url": "https://youtube.com/shorts/hBjFHVZLV24",
+      "title": "차량 안 물품 절도, 주차 후 잠금 확인하세요",
+      "channel": "미추홀구 미추홀릭TV",
+      "thumb": "images/videos/hBjFHVZLV24.jpg",
+      "showOnMain": true
+    },
+    {
+      "id": "v-02",
+      "youtubeId": "dZC_vcARUF0",
+      "url": "https://youtube.com/shorts/dZC_vcARUF0",
+      "title": "보이스피싱 전화 받고 악성 앱을 누른다면",
+      "channel": "미추홀구 미추홀릭TV",
+      "thumb": "images/videos/dZC_vcARUF0.jpg",
+      "showOnMain": true
+    },
+    {
+      "id": "v-03",
+      "youtubeId": "JaUTEt6o8ds",
+      "url": "https://youtu.be/JaUTEt6o8ds",
+      "title": "도로 위 현직 간호사의 순발력",
+      "channel": "대한민국 경찰청",
+      "thumb": "images/videos/JaUTEt6o8ds.jpg",
+      "showOnMain": false
+    },
+    {
+      "id": "v-04",
+      "youtubeId": "JZBIan_nayU",
+      "url": "https://youtu.be/JZBIan_nayU",
+      "title": "미추홀경찰서 숭의지구대, 용현동으로 신축 이전",
+      "channel": "NIB 남인천방송",
+      "thumb": "images/videos/JZBIan_nayU.jpg",
+      "showOnMain": false
+    }
+  ],
+  "support": [
+    {
+      "id": "s-01",
+      "title": "치매 어르신 실종예방 지원",
+      "description": "미추홀구 치매안심센터 · 배회감지기·인식표 지원",
+      "url": "https://www.michuhol.go.kr/clinic/content.do?sq=566",
+      "showOnMain": true
+    },
+    {
+      "id": "s-02",
+      "title": "범죄피해자 보호·지원 신청 안내",
+      "description": "법무부 범죄피해자 지원센터 · 지원신청기관 안내",
+      "url": "http://www.moj.go.kr/cvs/2699/subview.do",
+      "showOnMain": true
+    },
+    {
+      "id": "s-03",
+      "title": "여성 1인가구·점포 안심장비 지원",
+      "description": "인천 여성안심드림(Dream) · 구청별 접수",
+      "url": "https://www.incheon.go.kr/icbenefit/ICB010201/view?srvcId=92",
+      "showOnMain": false
+    }
+  ],
+  "survey": {
+    "title": "우리 동네 치안, 어떠신가요?",
+    "subtitle": "10초 설문으로 순찰이 필요한 곳을 알려주세요.",
+    "buttonLabel": "치안만족도 투표하기",
+    "url": "https://forms.gle/4KKpVjHhixx2Anvf9"
+  }
+}

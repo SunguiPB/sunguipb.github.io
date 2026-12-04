@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>「숭e」 관리 페이지 | 숭의지구대</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#144A8E">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<header class="admin-head">
+  <div class="inner">
+    <div class="admin-logo" aria-hidden="true">숭<em>e</em></div>
+    <div>
+      <h1>「숭e」 관리 페이지</h1>
+      <p>사진과 링크를 바꾸고 사이트에 바로 반영합니다</p>
+    </div>
+    <a class="site-link" href="index.html" target="_blank" rel="noopener">사이트 보기 ↗</a>
+  </div>
+</header>
+
+<main class="shell">
+
+  <div id="bootMsg" class="empty" style="margin-top:14px">소식지 내용을 불러오는 중입니다…</div>
+
+  <div id="adminBody" hidden>
+
+    <section class="howto" aria-labelledby="howtoTitle">
+      <h2 id="howtoTitle">이렇게 쓰시면 됩니다</h2>
+      <ol>
+        <li>아래 탭에서 <b>사진·영상·지원 제도</b>를 고치거나 추가합니다.</li>
+        <li>맨 아래 <b>미리보기</b>로 먼저 확인합니다. (사이트에는 아직 반영되지 않습니다)</li>
+        <li>마음에 들면 <b>사이트에 바로 반영</b>을 누릅니다. 1~2분 뒤 실제 홈페이지에 나타납니다.</li>
+      </ol>
+    </section>
+
+    <section class="panel" id="connectPanel" aria-labelledby="connectTitle">
+      <div class="panel-head" id="connectHead" role="button" tabindex="0" aria-expanded="false" aria-controls="connectBody">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color:#1D5DB0"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <h2 id="connectTitle">GitHub 연결 (처음 한 번만)</h2>
+        <span class="stat" id="connectStat"><span class="dot" aria-hidden="true"></span>연결 필요</span>
+      </div>
+      <div class="panel-body" id="connectBody" hidden>
+        <p class="hint" style="margin-top:12px">사이트에 반영하려면 GitHub 토큰이 필요합니다. 토큰이 없어도 수정·미리보기·파일 내려받기는 그대로 할 수 있습니다.</p>
+
+        <div class="row-2">
+          <div class="field">
+            <label for="repoInput">저장소</label>
+            <input type="text" id="repoInput" value="SunguiPB/sunguipb.github.io" spellcheck="false" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="branchInput">브랜치</label>
+            <input type="text" id="branchInput" value="main" spellcheck="false" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="tokenInput">GitHub 토큰 (Personal Access Token)</label>
+          <input type="password" id="tokenInput" placeholder="ghp_… 또는 github_pat_…" spellcheck="false" autocomplete="off">
+          <p class="hint" id="tokenHint">토큰은 이 브라우저에만 저장되며, 다른 사람에게 보이지 않습니다.</p>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn" id="saveTokenBtn">저장하고 연결 확인</button>
+          <button type="button" class="btn line hidden" id="clearTokenBtn">토큰 삭제</button>
+        </div>
+        <p class="hint" id="connectResult" role="status"></p>
+
+        <details class="help">
+          <summary>토큰은 어떻게 만드나요? (3분)</summary>
+          <div class="body">
+            <ol>
+              <li><b>github.com</b> 에 <b>SunguiPB</b> 계정으로 로그인합니다.</li>
+              <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">새 토큰 만들기</a> 페이지를 엽니다.</li>
+              <li>Token name 에 <code>숭e 관리</code>, Expiration 은 <code>1년</code>을 고릅니다.</li>
+              <li>Repository access → <b>Only select repositories</b> → <code>sunguipb.github.io</code> 선택.</li>
+              <li>Permissions → <b>Contents</b> 를 <code>Read and write</code> 로 바꿉니다.</li>
+              <li><b>Generate token</b> 을 누르고 화면에 나온 <code>github_pat_…</code> 값을 복사해 위 칸에 붙여넣습니다.</li>
+            </ol>
+            <p style="margin-top:8px">※ 토큰은 만든 직후 한 번만 보이므로 바로 붙여넣어 주세요. 공용 컴퓨터에서는 사용 후 <b>토큰 삭제</b>를 눌러 주세요.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="관리 항목">
+      <button type="button" class="tab" role="tab" id="tab-posters" aria-selected="true" aria-controls="panel-posters" data-tab="posters">포스터 관리 <span class="n" data-count="posters">0</span></button>
+      <button type="button" class="tab" role="tab" id="tab-videos" aria-selected="false" aria-controls="panel-videos" data-tab="videos" tabindex="-1">영상 링크 관리 <span class="n" data-count="videos">0</span></button>
+      <button type="button" class="tab" role="tab" id="tab-support" aria-selected="false" aria-controls="panel-support" data-tab="support" tabindex="-1">지원제도 관리 <span class="n" data-count="support">0</span></button>
+    </nav>
+
+    <!-- ============ 포스터 ============ -->
+    <section class="tabpanel" id="panel-posters" role="tabpanel" aria-labelledby="tab-posters">
+      <div class="add-card">
+        <h2>홍보 포스터 사진 추가</h2>
+        <p class="desc">부서에서 받은 홍보물 사진(JPG·PNG)을 올리면 첫 화면의 포스터 칸에 차례로 나옵니다. 사진은 자동으로 알맞은 크기로 줄여 올라갑니다.</p>
+        <label class="upload-zone" for="posterInput">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+          사진 파일 선택 (여러 장 한 번에 가능)
+        </label>
+        <input type="file" id="posterInput" accept="image/jpeg,image/png,image/webp" multiple hidden>
+        <p class="hint" id="posterUploadMsg" role="status"></p>
+      </div>
+
+      <div class="list-head">
+        <h2>등록된 포스터</h2>
+        <span class="count" data-count="posters">0</span>
+        <span class="spacer"></span>
+        <span class="note">▲▼ 로 순서를 바꿉니다</span>
+      </div>
+      <ul class="items" id="posterList"></ul>
+    </section>
+
+    <!-- ============ 영상 ============ -->
+    <section class="tabpanel" id="panel-videos" role="tabpanel" aria-labelledby="tab-videos" hidden>
+      <div class="add-card">
+        <h2>유튜브 영상 링크 추가</h2>
+        <p class="desc">유튜브 주소를 그대로 붙여넣으면 영상 번호와 썸네일을 자동으로 가져옵니다.</p>
+        <div class="field">
+          <label for="videoUrlInput">유튜브 주소</label>
+          <input type="url" id="videoUrlInput" placeholder="https://youtube.com/shorts/… 또는 https://youtu.be/…" spellcheck="false" autocomplete="off">
+        </div>
+        <div class="preview-mini" id="videoPreview" hidden>
+          <img id="videoPreviewImg" alt="영상 썸네일 미리보기">
+          <div>
+            <div class="id" id="videoPreviewId"></div>
+            <div>썸네일을 불러왔습니다</div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="videoTitleInput">영상 제목 (선택)</label>
+          <input type="text" id="videoTitleInput" placeholder="예: 차량 안 물품 절도, 주차 후 잠금 확인하세요">
+        </div>
+        <label class="chk" style="margin-top:10px"><input type="checkbox" id="videoMainCheck" checked> 첫 화면에 보이기 (메인 현출)</label>
+        <div class="btn-row">
+          <button type="button" class="btn" id="addVideoBtn">목록에 추가</button>
+        </div>
+        <p class="hint" id="videoAddMsg" role="status"></p>
+      </div>
+
+      <div class="list-head">
+        <h2>등록된 영상</h2>
+        <span class="count" data-count="videos">0</span>
+        <span class="spacer"></span>
+        <span class="note">첫 화면에는 ‘보이기’ 2개가 나옵니다</span>
+      </div>
+      <ul class="items" id="videoList"></ul>
+    </section>
+
+    <!-- ============ 지원 제도 ============ -->
+    <section class="tabpanel" id="panel-support" role="tabpanel" aria-labelledby="tab-support" hidden>
+      <div class="add-card">
+        <h2>지원 제도 링크 추가</h2>
+        <p class="desc">주민에게 알려 줄 제도 이름과 기관 주소를 적습니다. 첫 화면에는 ‘보이기’ 2개가 세로로 나옵니다.</p>
+        <div class="field">
+          <label for="supportTitleInput">제목</label>
+          <input type="text" id="supportTitleInput" placeholder="예: 치매 어르신 실종예방 지원">
+        </div>
+        <div class="field">
+          <label for="supportDescInput">짧은 설명 (선택)</label>
+          <input type="text" id="supportDescInput" placeholder="예: 미추홀구 치매안심센터 · 배회감지기 지원">
+        </div>
+        <div class="field">
+          <label for="supportUrlInput">연결 주소 (URL)</label>
+          <input type="url" id="supportUrlInput" placeholder="https://" spellcheck="false" autocomplete="off">
+        </div>
+        <label class="chk" style="margin-top:10px"><input type="checkbox" id="supportMainCheck" checked> 첫 화면에 보이기 (현출)</label>
+        <div class="btn-row">
+          <button type="button" class="btn" id="addSupportBtn">목록에 추가</button>
+        </div>
+        <p class="hint" id="supportAddMsg" role="status"></p>
+      </div>
+
+      <div class="list-head">
+        <h2>등록된 지원 제도</h2>
+        <span class="count" data-count="support">0</span>
+        <span class="spacer"></span>
+        <span class="note">▲▼ 로 순서를 바꿉니다</span>
+      </div>
+      <ul class="items" id="supportList"></ul>
+    </section>
+
+  </div>
+</main>
+
+<div class="actionbar">
+  <div class="inner">
+    <div class="state" id="actionState">불러오는 중…</div>
+    <button type="button" class="btn line sm" id="previewBtn">미리보기</button>
+    <button type="button" class="btn ghost sm" id="downloadBtn">내려받기</button>
+    <button type="button" class="btn sm" id="publishBtn" disabled>사이트에 바로 반영</button>
+  </div>
+</div>
+
+<div class="progress" id="progress" hidden>
+  <div class="box">
+    <div class="spinner" aria-hidden="true"></div>
+    <h3>사이트에 반영하는 중입니다</h3>
+    <p id="progressText">잠시만 기다려 주세요…</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>

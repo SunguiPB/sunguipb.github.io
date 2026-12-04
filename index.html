@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>숭e — 우리 동네 치안 소식지 | 인천미추홀경찰서 숭의지구대</title>
+<meta name="description" content="인천미추홀경찰서 숭의지구대 디지털 치안 소식지 「숭e」. 부서 홍보 포스터, 현장 경찰관의 영상, 알아두면 유용한 지원 제도, 치안만족도 조사를 한 곳에서 확인하세요.">
+<meta name="theme-color" content="#144A8E">
+<meta property="og:title" content="숭e — 우리 동네 치안 소식지">
+<meta property="og:description" content="인천미추홀경찰서 숭의지구대가 전하는 우리 동네 치안 소식지">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WZ5QZH0VQ8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-WZ5QZH0VQ8');
+</script>
+</head>
+<body data-page="index">
+
+<a class="skip-link" href="#main">본문 바로가기</a>
+
+<div class="app" id="main">
+
+  <header class="topbar">
+    <span class="brand">
+      <span class="brand-mark" aria-hidden="true">숭<em>e</em></span>
+      <span class="brand-text">
+        <b>숭e</b>
+        <span data-site-subtitle>우리 동네 치안 소식지</span>
+      </span>
+    </span>
+  </header>
+
+  <div class="preview-flag" id="previewFlag" hidden>미리보기 화면입니다 · 실제 사이트에는 아직 반영되지 않았습니다</div>
+
+  <!-- 1. 타이틀 -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <p class="hero-agency"><span class="dot" aria-hidden="true"></span><span data-site-agency>인천미추홀경찰서 숭의지구대</span></p>
+    <h1 class="wordmark" id="heroTitle" aria-label="숭e">숭<span class="wm-e">e</span></h1>
+    <p class="hero-sub"><span data-site-subtitle>우리 동네 치안 소식지</span></p>
+    <div class="hero-rule" aria-hidden="true"></div>
+  </section>
+
+  <div class="sections">
+
+    <!-- 2. 부서 홍보 포스터 -->
+    <section class="sec" aria-labelledby="posterTitle">
+      <div class="card" data-posters>
+        <div class="sec-head">
+          <h2 class="sec-title" id="posterTitle">부서 홍보 포스터</h2>
+        </div>
+        <div class="poster-stage">
+          <!-- 캐러셀은 data/site-data.json 의 posters 로 그려집니다 -->
+        </div>
+        <div class="poster-foot">
+          <p class="poster-caption"></p>
+          <span class="poster-counter" aria-hidden="true"></span>
+        </div>
+        <div class="poster-dots" role="tablist" aria-label="포스터 선택"></div>
+        <p class="poster-hint">포스터를 누르면 크게 볼 수 있어요 · 좌우로 넘겨 보세요</p>
+        <p class="sr-only poster-live" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- 3. 현장 경찰관의 목소리 -->
+    <section class="sec" aria-labelledby="videoTitle">
+      <div class="card">
+        <div class="sec-head">
+          <h2 class="sec-title" id="videoTitle">현장 경찰관의 목소리</h2>
+          <a class="more-link" href="videos.html">더보기
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+        <div class="video-grid" data-videos>
+          <!-- 영상 썸네일은 data/site-data.json 의 videos 중 showOnMain 항목으로 그려집니다 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 알아두면 유용한 지원 제도 -->
+    <section class="sec" aria-labelledby="supportTitle">
+      <div class="card">
+        <div class="sec-head">
+          <h2 class="sec-title" id="supportTitle">알아두면 유용한 지원 제도</h2>
+          <a class="more-link" href="support.html">더보기
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+        <div class="support-list" data-support>
+          <!-- 지원 제도는 data/site-data.json 의 support 중 showOnMain 항목으로 그려집니다 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 치안만족도 조사 -->
+    <section class="sec" aria-labelledby="surveyTitle" data-survey>
+      <div class="survey">
+        <div class="ico" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a9 9 0 0 1 0 12"/></svg>
+        </div>
+        <h2 id="surveyTitle" data-survey-title>우리 동네 치안, 어떠신가요?</h2>
+        <p data-survey-sub>10초 설문으로 순찰이 필요한 곳을 알려주세요.</p>
+        <a class="btn-primary" href="https://forms.gle/4KKpVjHhixx2Anvf9" target="_blank" rel="noopener noreferrer" data-survey-btn>
+          <span>치안만족도 투표하기</span>
+          <span class="arrow" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>
+          </span>
+        </a>
+        <p class="note">응답은 익명으로 수집됩니다 · 긴급 신고는 112</p>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="footer">
+    <b>인천미추홀경찰서 숭의지구대</b>
+    <p data-site-footer>인천미추홀경찰서 숭의지구대가 직접 운영하는 디지털 소식지입니다.</p>
+    <div class="foot-links">
+      <span>긴급 신고 112</span><span aria-hidden="true">·</span>
+      <a href="admin.html">관리자</a>
+    </div>
+  </footer>
+
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
