@@ -371,12 +371,6 @@
       a.innerHTML =
         '<img src="' + esc(youtubeThumb(v)) + '" alt="' + esc((v.title || '영상') + ' 썸네일') + '" loading="lazy">' +
         '<span class="play" aria-hidden="true"><span>' + SVG.play + '</span></span>';
-      if (v.showOnMain) {
-        var tag = document.createElement('span');
-        tag.className = 'tag';
-        tag.textContent = '추천';
-        a.appendChild(tag);
-      }
       var img = $('img', a);
       markThumb(img, v);
       frag.appendChild(a);
