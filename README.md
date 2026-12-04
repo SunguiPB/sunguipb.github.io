@@ -51,6 +51,22 @@
 - 사진은 자동으로 긴 변 1200×1700px 이내로 줄여서 올라가므로 용량 걱정은 하지 않아도 됩니다.
 - 첫 화면에는 A4 비율 틀에 **사진이 잘리지 않게** 들어갑니다. 정사각형 사진은 위아래에 여백이 생깁니다.
 
+## GA4 맞춤 클릭 이벤트
+
+`js/app.js` 가 버튼 클릭을 GA4 이벤트로 보냅니다. `gtag` 가 없는 환경(광고 차단 등)과 미리보기 모드(`index.html?preview=1`, 주소에 `#preview`)에서는 아무것도 보내지 않습니다.
+
+| 이벤트 | 발생 지점 | 파라미터 |
+|---|---|---|
+| `poster_slide` | 포스터 이전/다음 버튼, 확대 화면의 이전/다음 버튼, 하단 인디케이터 도트 | `item_name`(새로 보이는 포스터 제목), `poster_index`(1부터), `action_type`(`prev`/`next`/`dot`) |
+| `poster_zoom` | 포스터를 눌러 크게 보기 창을 열 때 | `item_name`, `poster_index` |
+| `video_click` | 첫 화면·영상 더보기의 유튜브 카드 | `item_name`(영상 제목), `page_location_type`(`main`/`videos`) |
+| `support_click` | 첫 화면의 지원 제도 버튼, 지원 제도 더보기의 '자세히 보기' | `item_name`(지원 제도 제목), `page_location_type`(`main`/`support`) |
+| `survey_click` | 치안만족도 조사 버튼 | `item_name`(설문 제목) |
+| `more_click` | 첫 화면의 '더보기' 링크 | `section`(`videos`/`support`) |
+| `emergency_112_click` | 푸터 '긴급 신고 112' | (없음) |
+
+- 파라미터별 보고서를 보려면 GA4 관리 → 맞춤 정의에서 `item_name`, `poster_index`, `action_type`, `page_location_type`, `section` 을 맞춤 측정기준(이벤트 범위)으로 한 번 등록합니다.
+
 ## 처음부터 다시 만들 때 / 문제가 생겼을 때
 
 - 저장하지 않고 사이트의 최신 내용으로 다시 시작하려면 관리 페이지를 새로 열고, 「이전에 저장하지 않은 작업 내용이 있습니다」 창에서 **취소**를 누릅니다.
