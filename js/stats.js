@@ -5,7 +5,7 @@
    · index.html 의 <div data-stats-strip> 은 hidden 상태로 시작합니다.
    · 아래 STATS_API_URL 에 Apps Script 웹 앱 주소(.../exec)를 넣으면
      숫자 2개를 받아 "요청 접수 ○건 | 누적 방문 ○회" 를 표시합니다.
-   · 주소가 비어 있거나, 오류·5초 시간 초과가 나면 숨김을 그대로 유지합니다.
+   · 주소가 비어 있거나, 오류·15초 시간 초과가 나면 숨김을 그대로 유지합니다.
      (0건 같은 가짜 숫자가 남지 않게 하기 위해서입니다.)
    · 받은 숫자는 5분 동안 localStorage 에 캐시해 Apps Script 호출 한도를 아낍니다.
    · 응답에는 숫자 2개와 갱신 시각만 들어 있으며 응답 내용·개인정보는 없습니다.
@@ -19,7 +19,7 @@
 
   var CACHE_KEY = 'sunge_stats_cache_v1';
   var CACHE_TTL_MS = 5 * 60 * 1000; /* 5분 */
-  var TIMEOUT_MS = 5000;            /* 5초 */
+  var TIMEOUT_MS = 15000;           /* 15초 (Apps Script 첫 응답이 느릴 때를 대비) */
 
   function toCount(v) {
     if (v === null || v === undefined || v === '') return null;
