@@ -1,6 +1,6 @@
 {
-  "version": 4,
-  "updatedAt": "2026-12-04T13:06:07.278Z",
+  "version": 5,
+  "updatedAt": "2026-12-30T08:01:24.034Z",
   "site": {
     "title": "숭e",
     "subtitle": "우리 동네 치안 소식지",
@@ -8,6 +8,12 @@
     "footerNote": "인천미추홀경찰서 숭의지구대가 직접 운영하는 디지털 소식지입니다."
   },
   "posters": [
+    {
+      "id": "poster-06",
+      "src": "images/posters/poster-06.jpg",
+      "title": "AI 비서 이용 신고 시 주의사항",
+      "alt": "긴급한 신고는 112로 해주세요"
+    },
     {
       "id": "poster-01",
       "src": "images/posters/poster-01.jpg",
